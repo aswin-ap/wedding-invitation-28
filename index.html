@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Aswin &amp; Athira — The Wedding Celebration | Kodanat Mana</title>
-  <meta name="description" content="With great joy, we invite you to celebrate the sacred wedding union of Aswin &amp; Athira on December 27 – 28, 2026 at Kodanat Mana, Thrissur, Kerala." />
+  <meta name="description" content="With great joy, we invite you to celebrate the sacred wedding union of Aswin &amp; Athira on December 28, 2026 at Kodanat Mana, Thrissur, Kerala." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aswin-and-athira.netlify.app/" />
-  <meta property="og:title" content="Aswin &amp; Athira — The Wedding Celebration | Dec 27–28, 2026" />
+  <meta property="og:title" content="Aswin &amp; Athira — The Wedding Celebration | Dec 28, 2026" />
   <meta property="og:description" content="With great joy, we invite you to celebrate our sacred wedding union at Kodanat Mana, Thrissur, Kerala." />
   <meta property="og:image" content="https://aswin-and-athira.netlify.app/assets/images/og-preview.jpg?v=4k2" />
   <meta property="og:image:width" content="1200" />
@@ -93,177 +93,23 @@
     id="luxury-toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-[70] w-[90vw] max-w-sm sm:w-auto translate-y-24 opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center space-x-2.5 px-4 sm:px-5 py-3 rounded-full bg-emerald-950/95 backdrop-blur-xl border border-champagne-400/70 text-ivory-50 shadow-[0_15px_35px_rgba(0,0,0,0.5)] text-center"
+    class="fixed bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 z-[70] w-[90vw] max-w-sm sm:w-auto translate-y-24 opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center space-x-2.5 px-4 sm:px-5 py-3 rounded-full bg-emerald-950/95 backdrop-blur-xl border border-champagne-400/70 text-ivory-50 shadow-[0_15px_35px_rgba(0,0,0,0.5)] text-center"
   >
     <i id="luxury-toast-icon" data-lucide="sparkles" class="w-4 h-4 text-champagne-400 flex-shrink-0"></i>
     <span id="luxury-toast-text" class="text-[11px] sm:text-xs tracking-wider font-medium">Notification</span>
   </div>
 
-  <!-- FLOATING ACTION BUTTON FOR ADDING A WISH -->
-  <aside aria-label="Guestbook Actions" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center space-x-2.5">
+  <!-- FLOATING AMBIENT PETALS TOGGLE -->
+  <aside aria-label="Ambient Controls" class="fixed bottom-6 right-6 z-40 hidden sm:flex items-center">
     <button
       id="toggle-petals-btn"
       type="button"
       title="Toggle Falling Petals"
-      class="p-3.5 rounded-full bg-emerald-950/90 backdrop-blur-md text-champagne-300 border border-champagne-400/40 shadow-xl hover:border-champagne-400 hover:scale-105 transition-all duration-300 hidden sm:flex items-center justify-center"
+      class="p-3.5 rounded-full bg-emerald-950/90 backdrop-blur-md text-champagne-300 border border-champagne-400/40 shadow-xl hover:border-champagne-400 hover:scale-105 transition-all duration-300 flex items-center justify-center"
     >
       <i data-lucide="flower-2" class="w-4 h-4"></i>
     </button>
-    <button
-      id="open-wish-dialog-btn"
-      data-open-wish="true"
-      type="button"
-      class="group flex items-center space-x-2 sm:space-x-3 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-gradient-to-r from-champagne-500 via-champagne-400 to-champagne-500 text-emerald-950 font-semibold shadow-2xl hover:shadow-[0_0_30px_rgba(223,194,124,0.65)] transform hover:-translate-y-1 transition-all duration-300 border border-champagne-300"
-    >
-      <span class="text-sm sm:text-base animate-pulse">✨</span>
-      <span class="text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-sans font-bold">
-        <span class="sm:hidden">Send Blessing</span>
-        <span class="hidden sm:inline">Send Blessing / Add Wish</span>
-      </span>
-      <span class="w-2 h-2 rounded-full bg-emerald-900 group-hover:scale-125 transition-transform hidden sm:inline-block"></span>
-    </button>
   </aside>
-
-  <!-- MOBILE MODAL BACKDROP FOR SEND BLESSING POP-UP -->
-  <div
-    id="wish-modal-backdrop"
-    class="hidden sm:hidden"
-    aria-hidden="true"
-  ></div>
-
-  <!-- DRAGGABLE / MOBILE-CENTERED "SEND BLESSING" DIALOG -->
-  <div
-    id="draggable-wish-dialog"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="dialog-title"
-    class="draggable-dialog fixed hidden sm:right-[4%] sm:top-[14%] sm:w-[92vw] max-w-md max-h-[82vh] overflow-y-auto bg-white/95 backdrop-blur-2xl border border-champagne-400/80 rounded-2xl"
-  >
-    <!-- Drag Handle Header -->
-    <div
-      id="dialog-header"
-      title="Drag to move • Double-click to reset position"
-      class="cursor-move sticky top-0 z-10 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between text-ivory-50 select-none border-b border-champagne-500/30"
-    >
-      <div class="flex items-center space-x-2">
-        <i data-lucide="grip-vertical" class="w-4 h-4 text-champagne-400 opacity-80 hidden sm:block"></i>
-        <div class="flex items-center space-x-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-champagne-400"></i>
-          <span id="dialog-title" class="font-serif text-lg font-normal tracking-wide text-ivory-50">Bless Aswin &amp; Athira</span>
-        </div>
-      </div>
-      <div class="flex items-center space-x-1.5">
-        <button
-          id="minimize-dialog-btn"
-          type="button"
-          class="p-1.5 rounded-md hover:bg-white/10 text-ivory-200 transition-colors hidden sm:inline-flex"
-          title="Minimize / Expand Dialog"
-        >
-          <i data-lucide="minus" class="w-4 h-4"></i>
-        </button>
-        <button
-          id="close-wish-dialog-btn"
-          type="button"
-          class="p-1.5 rounded-md hover:bg-white/10 text-ivory-200 transition-colors"
-          title="Close Dialog"
-        >
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Dialog Content Body -->
-    <div id="dialog-body" class="p-5 sm:p-6 transition-all duration-300">
-      <p class="text-xs text-slate-600 font-light mb-4 leading-relaxed">
-        Share your love and warm wishes for the couple. Your blessing will immediately appear in the live celebration guestbook!
-      </p>
-
-      <form id="dialog-wish-form" class="space-y-3.5">
-        <div>
-          <label for="dlg-name" class="block text-[11px] uppercase tracking-wider text-slate-700 font-semibold mb-1">Your Full Name *</label>
-          <input
-            id="dlg-name"
-            type="text"
-            required
-            placeholder="e.g. Rahul &amp; Meera Menon"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-champagne-500 focus:ring-2 focus:ring-champagne-400/20 text-base sm:text-xs text-slate-800 outline-none transition-all placeholder:text-slate-400"
-          />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="dlg-relationship" class="block text-[11px] uppercase tracking-wider text-slate-700 font-semibold mb-1">Connection</label>
-            <select
-              id="dlg-relationship"
-              class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:border-champagne-500 focus:ring-2 focus:ring-champagne-400/20 text-base sm:text-xs text-slate-800 outline-none transition-all bg-white"
-            >
-              <option value="Friend of Couple">Friend of Couple</option>
-              <option value="Bride's Family">Bride's Family</option>
-              <option value="Groom's Family">Groom's Family</option>
-              <option value="Colleague / Mentor">Colleague / Mentor</option>
-              <option value="Well Wisher">Well Wisher</option>
-            </select>
-          </div>
-          <div>
-            <label for="dlg-location" class="block text-[11px] uppercase tracking-wider text-slate-700 font-semibold mb-1">Your City</label>
-            <input
-              id="dlg-location"
-              type="text"
-              placeholder="e.g. Thrissur, Kerala"
-              class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:border-champagne-500 focus:ring-2 focus:ring-champagne-400/20 text-base sm:text-xs text-slate-800 outline-none transition-all placeholder:text-slate-400"
-            />
-          </div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="dlg-message" class="block text-[11px] uppercase tracking-wider text-slate-700 font-semibold">Your Warm Blessing *</label>
-            <span class="text-[10px] text-champagne-600 font-medium">Quick prompts below</span>
-          </div>
-          <textarea
-            id="dlg-message"
-            rows="3"
-            required
-            placeholder="May your lives together be showered with boundless joy, laughter and sacred love..."
-            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-champagne-500 focus:ring-2 focus:ring-champagne-400/20 text-base sm:text-xs text-slate-800 outline-none transition-all placeholder:text-slate-400 resize-none"
-          ></textarea>
-          <!-- Quick Blessing Inspiration Chips -->
-          <div class="flex flex-wrap gap-1.5 mt-2">
-            <button
-              type="button"
-              data-blessing="Wishing Aswin &amp; Athira a lifetime of boundless love, laughter, and cherished togetherness!"
-              class="blessing-chip-btn text-[10px] px-2.5 py-1 rounded-full bg-ivory-100 hover:bg-champagne-300/40 text-slate-700 border border-champagne-300/60 transition-colors"
-            >
-              ✨ Heartfelt Wishes
-            </button>
-            <button
-              type="button"
-              data-blessing="May the sacred lamps of Kodanat Mana bless your journey together with health, harmony, and endless joy!"
-              class="blessing-chip-btn text-[10px] px-2.5 py-1 rounded-full bg-ivory-100 hover:bg-champagne-300/40 text-slate-700 border border-champagne-300/60 transition-colors"
-            >
-              🙏 Traditional Blessing
-            </button>
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-950 to-emerald-900 text-champagne-300 font-medium text-xs tracking-[0.2em] uppercase hover:from-champagne-600 hover:to-champagne-500 hover:text-emerald-950 transition-all duration-300 shadow-md flex items-center justify-center space-x-2"
-        >
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-          <span>Post Your Blessing</span>
-        </button>
-      </form>
-
-      <div
-        id="dlg-success-msg"
-        class="hidden mt-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-[11px] flex items-center space-x-2"
-      >
-        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 flex-shrink-0"></i>
-        <span>Thank you! Your heartfelt blessing is now live in the guestbook.</span>
-      </div>
-    </div>
-  </div>
 
   <!-- STICKY TOP NAVIGATION (VISIBLE ON BOTH MOBILE & DESKTOP) -->
   <header
@@ -278,12 +124,11 @@
       </a>
 
       <!-- Desktop Navigation Links (True Center & Equal Spacing on lg+) -->
-      <nav aria-label="Desktop Navigation" class="hidden lg:flex items-center justify-center gap-8 justify-self-center whitespace-nowrap text-[11px] uppercase tracking-[0.22em] font-medium text-ivory-100">
+      <nav aria-label="Desktop Navigation" class="hidden lg:flex items-center justify-center gap-10 justify-self-center whitespace-nowrap text-[11px] uppercase tracking-[0.22em] font-medium text-ivory-100">
         <a class="nav-link active hover:text-champagne-400 transition-colors" href="#hero">Welcome</a>
         <a class="nav-link hover:text-champagne-400 transition-colors" href="#story">Our Story</a>
-        <a class="nav-link hover:text-champagne-400 transition-colors" href="#schedule">Itinerary</a>
+        <a class="nav-link hover:text-champagne-400 transition-colors" href="#schedule">Ceremony</a>
         <a class="nav-link hover:text-champagne-400 transition-colors" href="#venue">Venue</a>
-        <a class="nav-link hover:text-champagne-400 transition-colors" href="#wishes">Guestbook</a>
       </nav>
 
       <!-- Desktop Grid Spacer to Keep Navigation True-Centered -->
@@ -293,13 +138,12 @@
     <!-- Always-Visible Mobile & Tablet Navigation Bar (< lg) -->
     <nav
       aria-label="Mobile Navigation"
-      class="flex lg:hidden items-center justify-between sm:justify-center sm:gap-8 mt-2.5 pt-2.5 border-t border-champagne-500/20 overflow-x-auto no-scrollbar whitespace-nowrap text-[9.5px] sm:text-[11px] uppercase tracking-[0.13em] sm:tracking-[0.2em] font-medium text-ivory-100"
+      class="flex lg:hidden items-center justify-center gap-6 sm:gap-10 mt-2.5 pt-2.5 border-t border-champagne-500/20 overflow-x-auto no-scrollbar whitespace-nowrap text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] font-medium text-ivory-100"
     >
       <a class="nav-link active hover:text-champagne-400 transition-colors" href="#hero">Welcome</a>
       <a class="nav-link hover:text-champagne-400 transition-colors" href="#story">Our Story</a>
-      <a class="nav-link hover:text-champagne-400 transition-colors" href="#schedule">Itinerary</a>
+      <a class="nav-link hover:text-champagne-400 transition-colors" href="#schedule">Ceremony</a>
       <a class="nav-link hover:text-champagne-400 transition-colors" href="#venue">Venue</a>
-      <a class="nav-link hover:text-champagne-400 transition-colors" href="#wishes">Guestbook</a>
     </nav>
   </header>
 
@@ -354,7 +198,7 @@
       <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-[11px] sm:text-sm uppercase tracking-[0.22em] sm:tracking-[0.28em] font-sans border border-champagne-500/40 py-2.5 sm:py-3 px-6 sm:px-10 mb-6 sm:mb-7 text-champagne-300 bg-emerald-950/60 backdrop-blur-md rounded-2xl sm:rounded-full w-full max-w-xs sm:max-w-none sm:w-auto reveal-elem">
         <span class="flex items-center gap-2">
           <i data-lucide="calendar-heart" class="w-4 h-4 text-champagne-400 flex-shrink-0"></i>
-          <span>December 27 – 28, 2026</span>
+          <span>December 28, 2026</span>
         </span>
         <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-champagne-400"></span>
         <span class="flex items-center gap-2">
@@ -404,7 +248,7 @@
           href="#schedule"
           class="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-champagne-500 to-champagne-400 text-emerald-950 font-semibold text-xs tracking-[0.22em] sm:tracking-[0.24em] uppercase hover:shadow-[0_0_28px_rgba(197,160,89,0.55)] transition-all duration-300 transform hover:-translate-y-0.5 text-center"
         >
-          View Wedding Itinerary
+          View Ceremony Details
         </a>
         <a
           href="#venue"
@@ -449,194 +293,109 @@
   </section>
 
   <!-- ========================================================================
-       3. EVENTS SCHEDULE
+       3. WEDDING CEREMONY SHOWCASE (DEC 28, 2026)
        ======================================================================== -->
   <section id="schedule" class="py-20 sm:py-28 bg-emerald-950 royal-pattern-dark text-ivory-50 relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 relative z-10">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 relative z-10">
       <!-- Section Heading -->
-      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal-elem">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 reveal-elem">
         <div class="inline-flex items-center space-x-2 text-champagne-400 text-[11px] sm:text-xs tracking-[0.3em] uppercase mb-3">
-          <i data-lucide="calendar" class="w-4 h-4"></i>
-          <span>The Ceremonies</span>
+          <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+          <span>The Ceremony</span>
         </div>
-        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-ivory-50 mb-3 sm:mb-4">Celebration Itinerary</h2>
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-ivory-50 mb-4">The Wedding Ceremony</h2>
+        <div class="w-16 sm:w-20 h-[1px] bg-champagne-400/70 mx-auto mb-4"></div>
         <p class="font-sans text-xs sm:text-sm text-ivory-200/75 tracking-wide font-light leading-relaxed">
-          Join us across two joyful days—from vibrant open-air celebrations on the outer lawns to our sacred morning union inside <strong class="text-champagne-300 font-medium">Kodanat Mana</strong>.
+          Join us for our sacred morning union inside the timeless heritage halls of <strong class="text-champagne-300 font-medium">Kodanat Mana</strong>.
         </p>
       </div>
 
-      <!-- Events Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Featured Editorial Wedding Ceremony Card -->
+      <article
+        class="ceremony-card glass-card rounded-2xl sm:rounded-3xl border border-champagne-400/35 shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden reveal-elem"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12">
 
-        <!-- EVENT 1: HALDI CEREMONY (3:30 PM, DEC 27 — OUTSIDE OF THE MANA) -->
-        <article
-          class="ceremony-card glass-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between transition-all duration-500 group transform hover:-translate-y-2 relative overflow-hidden reveal-elem"
-        >
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                Auspicious Radiance
-              </span>
-              <span class="text-xs tracking-widest text-champagne-400/80 font-mono">Day 01</span>
-            </div>
-
-            <!-- Event Image -->
-            <div class="w-full h-52 rounded-xl overflow-hidden mb-6 relative bg-emerald-900">
-              <img
-                src="assets/images/haldi-utsav.png"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80';"
-                alt="Outdoor Haldi Ceremony on the Lawns of Kodanat Mana"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/85 via-transparent to-transparent"></div>
-              <div class="absolute bottom-3 left-4 text-xs font-medium text-amber-200 tracking-wider flex items-center gap-1.5">
-                <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i>
-                <span>Open-Air Lawn • Outside the Mana</span>
-              </div>
-            </div>
-
-            <h3 class="font-serif text-3xl text-ivory-50 mb-2 group-hover:text-champagne-300 transition-colors">The Haldi Ceremony</h3>
-            <p class="text-xs text-ivory-200/75 mb-5 font-light leading-relaxed">
-              A vibrant open-air afternoon on the sunlit garden lawns outside the Mana—filled with golden turmeric, marigold petals, and joyful blessings.
-            </p>
-
-            <!-- Single Dress / Color Code: Yellow -->
-            <div class="p-4 rounded-xl bg-black/30 border border-champagne-400/25 mb-6 flex items-center justify-between">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne-300 font-semibold">
-                Color Code
-              </span>
-              <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-950/70 border border-amber-400/50 text-xs font-medium text-ivory-50">
-                <span class="w-3.5 h-3.5 rounded-full shadow-inner" style="background-color: #FACC15;"></span>
-                <span>Yellow</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- Event Date & Time Only -->
-          <div class="border-t border-champagne-500/20 pt-5 text-sm text-ivory-200/90 font-light">
-            <div class="flex items-start space-x-3">
-              <i data-lucide="clock" class="w-4 h-4 text-champagne-400 mt-1 flex-shrink-0"></i>
-              <div>
-                <div class="font-medium text-ivory-100">Sunday, Dec 27, 2026</div>
-                <div class="text-xs text-ivory-300/60">03:30 PM onwards</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- EVENT 2: THE GRAND SANGEETH (6:30 PM, DEC 27 — OUTSIDE OF THE MANA) -->
-        <article
-          class="ceremony-card glass-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between transition-all duration-500 group transform hover:-translate-y-2 relative overflow-hidden border-champagne-500/50 shadow-[0_0_30px_rgba(197,160,89,0.14)] reveal-elem reveal-delay-100"
-        >
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-champagne-500/20 text-champagne-200 border border-champagne-400/35">
-                Music &amp; Dancing
-              </span>
-              <span class="text-xs tracking-widest text-champagne-400/80 font-mono">Day 01 Evening</span>
-            </div>
-
-            <!-- Event Image -->
-            <div class="w-full h-52 rounded-xl overflow-hidden mb-6 relative bg-emerald-900">
-              <img
-                src="assets/images/grand-sangeet.png"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80';"
-                alt="Outdoor Grand Sangeeth Night Outside Kodanat Mana"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/85 via-transparent to-transparent"></div>
-              <div class="absolute bottom-3 left-4 text-xs font-medium text-champagne-200 tracking-wider flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne-400"></i>
-                <span>Open-Air Lawn • Outside the Mana</span>
-              </div>
-            </div>
-
-            <h3 class="font-serif text-3xl text-ivory-50 mb-2 group-hover:text-champagne-300 transition-colors">The Grand Sangeeth</h3>
-            <p class="text-xs text-ivory-200/75 mb-5 font-light leading-relaxed">
-              An unforgettable open-air evening under sparkling fairy lights on the outer lawns of the Mana, featuring music, dance performances, and dinner.
-            </p>
-
-            <!-- Single Dress / Color Code: Black -->
-            <div class="p-4 rounded-xl bg-black/30 border border-champagne-400/25 mb-6 flex items-center justify-between">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne-300 font-semibold">
-                Color Code
-              </span>
-              <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-neutral-950/90 border border-champagne-400/50 text-xs font-medium text-ivory-50">
-                <span class="w-3.5 h-3.5 rounded-full border border-ivory-200/50" style="background-color: #0A0A0A;"></span>
-                <span>Black</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- Event Date & Time Only -->
-          <div class="border-t border-champagne-500/20 pt-5 text-sm text-ivory-200/90 font-light">
-            <div class="flex items-start space-x-3">
-              <i data-lucide="clock" class="w-4 h-4 text-champagne-400 mt-1 flex-shrink-0"></i>
-              <div>
-                <div class="font-medium text-ivory-100">Sunday, Dec 27, 2026</div>
-                <div class="text-xs text-ivory-300/60">06:30 PM onwards</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- EVENT 3: THE WEDDING CEREMONY (10:00 AM, DEC 28) -->
-        <article
-          class="ceremony-card glass-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between transition-all duration-500 group transform hover:-translate-y-2 relative overflow-hidden reveal-elem reveal-delay-200"
-        >
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-champagne-500/20 text-champagne-300 border border-champagne-500/30">
+          <!-- Right on Desktop, Top on Mobile: Sacred Mandap Photograph -->
+          <div class="order-1 lg:order-2 lg:col-span-6 relative min-h-[260px] sm:min-h-[420px] bg-emerald-900 overflow-hidden group">
+            <img
+              src="assets/images/wedding-mandap.png"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1545232972-907670f1f696?auto=format&fit=crop&w=800&q=80';"
+              alt="Sacred Wedding Ceremony at Kodanat Mana"
+              class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/15 to-transparent"></div>
+            <div class="absolute top-4 left-4 sm:top-6 sm:left-6">
+              <span class="px-3.5 py-1.5 rounded-full bg-champagne-500/95 text-emerald-950 text-[10px] font-semibold uppercase tracking-[0.2em] shadow-md">
                 The Sacred Union
               </span>
-              <span class="text-xs tracking-widest text-champagne-400/80 font-mono">Day 02</span>
+            </div>
+            <div class="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 text-xs font-medium text-champagne-200 tracking-wider flex items-center gap-2 bg-emerald-950/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-champagne-400/35">
+              <i data-lucide="flame" class="w-3.5 h-3.5 text-champagne-400"></i>
+              <span>Inside the Heritage Mana</span>
+            </div>
+          </div>
+
+          <!-- Left on Desktop, Bottom on Mobile: Ceremony Details -->
+          <div class="order-2 lg:order-1 lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
+            <div class="inline-flex items-center space-x-2 text-[11px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.25em] text-champagne-400 font-semibold mb-2">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Monday Morning • Kodanat Mana</span>
             </div>
 
-            <!-- Event Image -->
-            <div class="w-full h-52 rounded-xl overflow-hidden mb-6 relative bg-emerald-900">
-              <img
-                src="assets/images/wedding-mandap.png"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1545232972-907670f1f696?auto=format&fit=crop&w=800&q=80';"
-                alt="Sacred Wedding Ceremony at Kodanat Mana"
-                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/85 via-transparent to-transparent"></div>
-              <div class="absolute bottom-3 left-4 text-xs font-medium text-champagne-200 tracking-wider flex items-center gap-1.5">
-                <i data-lucide="flame" class="w-3.5 h-3.5 text-champagne-400"></i>
-                <span>Inside the Heritage Mana</span>
-              </div>
-            </div>
+            <h3 class="font-serif text-3xl sm:text-5xl text-ivory-50 font-normal leading-tight">
+              Wedding Muhurtham
+            </h3>
 
-            <h3 class="font-serif text-3xl text-ivory-50 mb-2 group-hover:text-champagne-300 transition-colors">The Wedding Ceremony</h3>
-            <p class="text-xs text-ivory-200/75 mb-5 font-light leading-relaxed">
-              Auspicious morning Muhurtham inside the traditional heritage halls of Kodanat Mana amidst sacred mantras, jasmine garlands, and Nilavilakku lamps.
+            <div class="w-12 sm:w-14 h-[1px] bg-champagne-400/80 my-4 sm:my-5"></div>
+
+            <p class="font-serif text-lg sm:text-xl text-ivory-100/85 font-light leading-relaxed mb-6 sm:mb-7">
+              Step into the traditional heritage halls of Kodanat Mana for our auspicious morning Muhurtham—surrounded by sacred mantras, jasmine garlands, and glowing Nilavilakku lamps.
             </p>
 
-            <!-- Attire: Traditional Wear (No Color Code) -->
-            <div class="p-4 rounded-xl bg-black/30 border border-champagne-400/25 mb-6 flex items-center justify-between">
-              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne-300 font-semibold">
-                Dress Code
-              </span>
-              <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-900/70 border border-champagne-400/45 text-xs font-medium text-ivory-50">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne-400"></i>
-                <span>Traditional Wear</span>
-              </span>
-            </div>
-          </div>
+            <!-- Ceremony Essential Details -->
+            <div class="space-y-4 border-y border-champagne-500/25 py-5 mb-6 sm:mb-8">
+              <div class="flex items-start space-x-3.5">
+                <i data-lucide="calendar" class="w-4 h-4 text-champagne-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.22em] text-champagne-300/80 font-semibold mb-0.5">Date</div>
+                  <div class="text-sm sm:text-base font-medium text-ivory-50">Monday, December 28, 2026</div>
+                </div>
+              </div>
 
-          <!-- Event Date & Time Only -->
-          <div class="border-t border-champagne-500/20 pt-5 text-sm text-ivory-200/90 font-light">
-            <div class="flex items-start space-x-3">
-              <i data-lucide="clock" class="w-4 h-4 text-champagne-400 mt-1 flex-shrink-0"></i>
-              <div>
-                <div class="font-medium text-ivory-100">Monday, Dec 28, 2026</div>
-                <div class="text-xs text-ivory-300/60">Muhurtham starts from 10:00AM</div>
+              <div class="flex items-start space-x-3.5">
+                <i data-lucide="clock" class="w-4 h-4 text-champagne-400 mt-0.5 flex-shrink-0"></i>
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.22em] text-champagne-300/80 font-semibold mb-0.5">Muhurtham Timing</div>
+                  <div class="text-sm sm:text-base font-medium text-ivory-50">Starts from 10:00 AM</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <div class="flex items-center space-x-3.5">
+                  <i data-lucide="shirt" class="w-4 h-4 text-champagne-400 flex-shrink-0"></i>
+                  <span class="text-[10px] uppercase tracking-[0.22em] text-champagne-300/80 font-semibold">Dress Code</span>
+                </div>
+                <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-900/80 border border-champagne-400/45 text-xs font-medium text-ivory-50">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champagne-400"></i>
+                  <span>Traditional Wear</span>
+                </span>
               </div>
             </div>
-          </div>
-        </article>
 
-      </div>
+            <!-- Calendar CTA -->
+            <button
+              type="button"
+              onclick="downloadCalendarEvent('all')"
+              class="w-full py-3.5 sm:py-4 px-5 sm:px-6 rounded-xl bg-gradient-to-r from-champagne-500 to-champagne-400 text-emerald-950 font-semibold text-xs tracking-[0.18em] sm:tracking-[0.2em] uppercase flex items-center justify-center space-x-2.5 hover:shadow-[0_0_28px_rgba(197,160,89,0.45)] transition-all duration-300"
+            >
+              <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+              <span>Save December 28 to Calendar</span>
+            </button>
+          </div>
+
+        </div>
+      </article>
     </div>
   </section>
 
@@ -686,7 +445,7 @@
             <div class="w-12 sm:w-14 h-[1px] bg-champagne-400 my-4 sm:my-5"></div>
 
             <p class="font-serif text-lg sm:text-xl text-slate-700 font-light leading-relaxed mb-6 sm:mb-7">
-              A historic <strong class="text-emerald-950 font-medium">160+ year old traditional Kerala Mana</strong> nestled amidst serene greenery and timeless wooden architecture, <strong class="text-emerald-950 font-medium">Kodanat Mana</strong> welcomes you for all our wedding celebrations.
+              A historic <strong class="text-emerald-950 font-medium">160+ year old traditional Kerala Mana</strong> nestled amidst serene greenery and timeless wooden architecture, <strong class="text-emerald-950 font-medium">Kodanat Mana</strong> welcomes you for our sacred wedding celebration.
             </p>
 
             <!-- Essential Details List -->
@@ -731,7 +490,7 @@
 
               <div class="flex items-start sm:items-center space-x-2.5 sm:space-x-3 pt-1">
                 <i data-lucide="calendar-heart" class="w-4 h-4 text-champagne-600 mt-0.5 sm:mt-0 flex-shrink-0"></i>
-                <span class="font-light">December 27 &amp; 28, 2026 • Haldi, Sangeeth &amp; Wedding</span>
+                <span class="font-light">Monday, December 28, 2026 • Wedding Ceremony (10:00 AM onwards)</span>
               </div>
             </div>
 
@@ -754,51 +513,13 @@
   </section>
 
   <!-- ========================================================================
-       5. GUESTBOOK & MANUAL + CONTINUOUS STREAM CAROUSEL
+       5. FOOTER
        ======================================================================== -->
-  <section id="wishes" class="py-20 sm:py-28 bg-ivory-100 royal-pattern-light text-slate-800 relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 mb-9 sm:mb-12">
-      <div class="text-center max-w-2xl mx-auto reveal-elem">
-        <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-champagne-400/20 border border-champagne-400/40 text-champagne-700 text-[10px] sm:text-[11px] uppercase tracking-widest font-semibold mb-3">
-          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
-          <span id="wish-count-badge">Live Blessings</span>
-        </div>
-        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-emerald-950 mb-3 sm:mb-4">Guestbook &amp; Live Blessings</h2>
-        <div class="w-16 sm:w-20 h-[1px] bg-champagne-400 mx-auto mb-4"></div>
-        <p class="font-sans text-xs sm:text-sm text-slate-600 font-light mb-6 sm:mb-7 leading-relaxed">
-          Heartfelt blessings from our cherished family and friends. Swipe or drag horizontally to browse wishes at your own pace, or add your own blessing below.
-        </p>
-
-        <!-- Single Action Button -->
-        <div class="flex items-center justify-center">
-          <button
-            type="button"
-            data-open-wish="true"
-            class="inline-flex items-center space-x-2 px-5 sm:px-6 py-3 rounded-full bg-emerald-950 text-champagne-300 hover:bg-champagne-500 hover:text-emerald-950 transition-all font-medium text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] uppercase shadow-md"
-          >
-            <i data-lucide="pen-tool" class="w-4 h-4"></i>
-            <span>Add Your Blessing To The Stream</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- INTERACTIVE MANUAL-SCROLL + CONTINUOUS GLIDE STREAM -->
-    <div id="marquee-container" class="marquee-container no-scrollbar w-full py-4">
-      <div id="marquee-track" class="marquee-track space-x-4 sm:space-x-6 px-4 sm:px-6">
-        <!-- Dynamically populated and duplicated by js/app.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       6. FOOTER
-       ======================================================================== -->
-  <footer class="bg-emerald-950 text-ivory-50 border-t border-champagne-500/25 py-14 pb-24 sm:py-16 text-center relative overflow-hidden">
+  <footer class="bg-emerald-950 text-ivory-50 border-t border-champagne-500/25 py-14 sm:py-16 text-center relative overflow-hidden">
     <div class="max-w-4xl mx-auto px-6 relative z-10">
       <div class="font-script text-5xl sm:text-6xl text-champagne-400 mb-3">Aswin &amp; Athira</div>
       <p class="font-sans text-xs uppercase tracking-[0.3em] text-ivory-200/75 mb-8">
-        December 27 – 28, 2026 • Kodanat Mana, Thrissur
+        December 28, 2026 • Kodanat Mana, Thrissur
       </p>
       <div class="w-16 h-[1px] bg-champagne-500/40 mx-auto mb-8"></div>
       <p class="font-serif italic text-base sm:text-lg text-ivory-200/70 max-w-md mx-auto mb-8 leading-relaxed">

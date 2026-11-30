@@ -54,7 +54,7 @@ body {
   background: var(--champagne-300);
 }
 
-/* Hide Horizontal Scrollbar on Interactive Guestbook Stream */
+/* Hide Horizontal Scrollbar Utility */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -243,87 +243,6 @@ body {
   transform: scale(1.06);
 }
 
-/* Interactive Manual + Auto-Scrolling Stream for Guestbook Wishes */
-.marquee-container {
-  overflow-x: auto;
-  overflow-y: visible;
-  -webkit-overflow-scrolling: touch;
-  cursor: grab;
-}
-
-.marquee-container.is-dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-}
-
-/* Draggable Floating Dialog & Mobile Modal Positioning */
-#wish-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  background: rgba(5, 24, 18, 0.72);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
-}
-
-#wish-modal-backdrop.is-open {
-  opacity: 1 !important;
-  pointer-events: auto !important;
-}
-
-@media (min-width: 640px) {
-  #wish-modal-backdrop {
-    display: none !important;
-  }
-}
-
-.draggable-dialog {
-  z-index: 9999 !important;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
-  box-shadow:
-    0 25px 60px -15px rgba(5, 24, 18, 0.65),
-    0 0 40px rgba(197, 160, 89, 0.3);
-  will-change: left, top, opacity;
-}
-
-#draggable-wish-dialog.is-open {
-  opacity: 1 !important;
-  pointer-events: auto !important;
-}
-
-@media (max-width: 639px) {
-  #draggable-wish-dialog {
-    position: fixed !important;
-    left: 12px !important;
-    right: 12px !important;
-    top: 50% !important;
-    bottom: auto !important;
-    transform: translateY(-50%) !important;
-    width: auto !important;
-    max-width: calc(100vw - 24px) !important;
-    max-height: 85vh !important;
-    max-height: 85dvh !important;
-    margin: 0 auto !important;
-  }
-}
-
-.draggable-dialog.dragging {
-  cursor: grabbing !important;
-  box-shadow:
-    0 35px 75px -12px rgba(5, 24, 18, 0.75),
-    0 0 50px rgba(197, 160, 89, 0.45);
-}
-
 /* Hidden YouTube Background Music Container (Unoccluded in-viewport for Instant Autoplay) */
 #yt-bgm-wrapper {
   position: fixed;
@@ -363,18 +282,6 @@ body {
 
 .nav-link.active {
   color: var(--champagne-400);
-}
-
-/* Swatch Button Active Ring */
-.swatch-pill {
-  transition: all 0.25s ease;
-}
-
-.swatch-pill:hover,
-.swatch-pill.active-swatch {
-  transform: translateY(-1px);
-  border-color: var(--champagne-400);
-  background-color: rgba(197, 160, 89, 0.22);
 }
 
 /* Respect Reduced Motion Preferences */
