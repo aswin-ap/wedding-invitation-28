@@ -1,0 +1,395 @@
+/* ==========================================================================
+   Aswin & Athira — The Wedding Celebration at Kodanat Mana
+   Custom Production Stylesheet (Tailwind CSS Companion)
+   ========================================================================== */
+
+:root {
+  --ivory-50: #FDFBF7;
+  --ivory-100: #FBF7EE;
+  --ivory-200: #F6EEDB;
+  --champagne-300: #EBD49D;
+  --champagne-400: #DFC27C;
+  --champagne-500: #C5A059;
+  --champagne-600: #A4823A;
+  --emerald-800: #0F382A;
+  --emerald-900: #09251C;
+  --emerald-950: #051812;
+}
+
+/* Smooth Scrolling & Base Resets */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.75rem;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--emerald-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--champagne-400), var(--champagne-600));
+  border-radius: 9999px;
+  border: 2px solid var(--emerald-900);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--champagne-300);
+}
+
+/* Hide Horizontal Scrollbar on Interactive Guestbook Stream */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle Traditional Pattern Overlay */
+.royal-pattern-dark {
+  background-image: radial-gradient(rgba(197, 160, 89, 0.1) 1px, transparent 1px),
+    radial-gradient(rgba(197, 160, 89, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+.royal-pattern-light {
+  background-image: radial-gradient(rgba(197, 160, 89, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Hero Editorial Portrait Focal Framing & Slow Ken Burns Animation */
+.hero-bg-focal {
+  object-position: 48.5% 0%;
+  transform-origin: 48.5% 22%;
+}
+
+@media (min-width: 768px) {
+  .hero-bg-focal {
+    object-position: 50.5% 12%;
+    transform-origin: 50.5% 25%;
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.005) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.03) translate3d(-0.25%, -0.15%, 0);
+  }
+  100% {
+    transform: scale(1.005) translate3d(0, 0, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: kenBurns 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Clear Upper Portrait Window + Seamless Bottom Fade into Emerald-950 (#051812) */
+.hero-portrait-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 24, 18, 0.55) 0%,
+    rgba(5, 24, 18, 0.08) 14%,
+    rgba(5, 24, 18, 0.05) 28%,
+    rgba(5, 24, 18, 0.18) 39%,
+    rgba(5, 24, 18, 0.72) 55%,
+    rgba(5, 24, 18, 0.92) 78%,
+    rgba(5, 24, 18, 1) 100%
+  );
+}
+
+.hero-portrait-vignette {
+  background: radial-gradient(
+    ellipse 88% 42% at 48.5% 24%,
+    rgba(5, 24, 18, 0) 48%,
+    rgba(5, 24, 18, 0.52) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-portrait-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 24, 18, 0.52) 0%,
+      rgba(5, 24, 18, 0.08) 14%,
+      rgba(5, 24, 18, 0.06) 26%,
+      rgba(5, 24, 18, 0.22) 36%,
+      rgba(5, 24, 18, 0.68) 49%,
+      rgba(5, 24, 18, 0.86) 68%,
+      rgba(5, 24, 18, 0.97) 100%
+    );
+  }
+
+  .hero-portrait-vignette {
+    background: radial-gradient(
+      ellipse 70% 46% at 50.5% 25%,
+      rgba(5, 24, 18, 0) 44%,
+      rgba(5, 24, 18, 0.62) 100%
+    );
+  }
+}
+
+.hero-text-shadow {
+  text-shadow: 0 2px 18px rgba(5, 24, 18, 0.78);
+}
+
+/* Falling Flower Petals Physics */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 35px), 50vh, 0) rotate(190deg) scale(1);
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 35px) * -0.5), 105vh, 0) rotate(380deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 30;
+  animation: floatPetal linear forwards;
+  will-change: transform, opacity;
+  box-shadow: 0 2px 6px rgba(197, 160, 89, 0.2);
+}
+
+/* Scroll Reveal Animations */
+.reveal-elem {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-elem.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-100 {
+  transition-delay: 100ms;
+}
+.reveal-delay-200 {
+  transition-delay: 200ms;
+}
+
+/* Luxury Glassmorphism Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.4s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(223, 194, 124, 0.65);
+  background: rgba(255, 255, 255, 0.065);
+  box-shadow:
+    0 20px 40px -12px rgba(0, 0, 0, 0.5),
+    0 0 28px -4px rgba(197, 160, 89, 0.22);
+}
+
+/* Timer Number Subtle Glow & Flip Pulse */
+.timer-glow {
+  text-shadow: 0 0 18px rgba(223, 194, 124, 0.38);
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+}
+
+.timer-tick {
+  transform: scale(1.06);
+}
+
+/* Interactive Manual + Auto-Scrolling Stream for Guestbook Wishes */
+.marquee-container {
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+
+.marquee-container.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Draggable Floating Dialog & Mobile Modal Positioning */
+#wish-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(5, 24, 18, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+#wish-modal-backdrop.is-open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+@media (min-width: 640px) {
+  #wish-modal-backdrop {
+    display: none !important;
+  }
+}
+
+.draggable-dialog {
+  z-index: 9999 !important;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  box-shadow:
+    0 25px 60px -15px rgba(5, 24, 18, 0.65),
+    0 0 40px rgba(197, 160, 89, 0.3);
+  will-change: left, top, opacity;
+}
+
+#draggable-wish-dialog.is-open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 639px) {
+  #draggable-wish-dialog {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: 85vh !important;
+    max-height: 85dvh !important;
+    margin: 0 auto !important;
+  }
+}
+
+.draggable-dialog.dragging {
+  cursor: grabbing !important;
+  box-shadow:
+    0 35px 75px -12px rgba(5, 24, 18, 0.75),
+    0 0 50px rgba(197, 160, 89, 0.45);
+}
+
+/* Hidden YouTube Background Music Container (Unoccluded in-viewport for Instant Autoplay) */
+#yt-bgm-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 200px;
+  height: 150px;
+  opacity: 0.01;
+  clip-path: inset(99%);
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Active Navigation Indicator */
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1.5px;
+  background: var(--champagne-400);
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+  left: 0;
+}
+
+.nav-link.active {
+  color: var(--champagne-400);
+}
+
+/* Swatch Button Active Ring */
+.swatch-pill {
+  transition: all 0.25s ease;
+}
+
+.swatch-pill:hover,
+.swatch-pill.active-swatch {
+  transform: translateY(-1px);
+  border-color: var(--champagne-400);
+  background-color: rgba(197, 160, 89, 0.22);
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-ken-burns,
+  .petal {
+    animation: none !important;
+  }
+  .reveal-elem {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
